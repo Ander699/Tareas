@@ -1,0 +1,40 @@
+description: Chatbot Educativo - Inteligencia Artificial I
+
+providers:
+  
+google:gemini-2.5-flash
+
+prompts:
+  
+|
+    Eres un profesor de secundaria.
+    Explica el siguiente tema de forma sencilla y clara:{{tema}}
+
+  
+|
+    Resume el siguiente tema en máximo 50 palabras:{{tema}}
+
+tests:
+  
+vars:
+    tema: Inteligencia Artificial
+  assert:
+type: icontains
+    value: inteligencia
+type: javascript
+  value: output.length < 700
+
+  
+vars:
+    tema: Fotosíntesis
+  assert:
+type: llm-rubric
+    value: |
+      La explicación debe ser clara, correcta y adecuada para un estudiante de secundaria.
+
+  
+vars:
+    tema: Sistema Solar
+  assert:
+type: javascript
+    value: output.length < 700
